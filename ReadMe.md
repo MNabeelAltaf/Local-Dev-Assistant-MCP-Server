@@ -15,9 +15,10 @@ Perfect for asking questions about your own codebases (React, Next.js, Python, L
 ## Project Structure
 local-dev-assistant/
 ├── myenv/                    # Python virtual environment
-├── sample_project/           # ← Your actual codebase goes here
+├── your_project/            # ← Your actual codebase goes here
 ├── core/
 │   ├── config.py
+│   ├── mcp_stdio.py          # stdio transport patch (blank stdin lines)
 │   └── security.py
 ├── tools/
 │   ├── file_tools.py
@@ -40,7 +41,7 @@ local-dev-assistant/
 ```bash
 # Create and activate virtual environment
 python -m venv myenv
-.\myenv\Scripts\activate      # Windows
+source myenv/Scripts/activate      # Windows
 
 # Install required packages
 pip install fastmcp python-dotenv
@@ -49,9 +50,11 @@ pip install fastmcp python-dotenv
 pip freeze > requirements.txt
 
 
-## Add your codebase in sample_project folder, 
-### Don't change or rename sample_project folder, paste all codebase inside this directory 
-sample_project/
+## Add your codebase in the `your_project` folder
+
+Paste your codebase inside **`your_project/`** (in this repo). Point **`PROJECT_ROOT`** in `.env` at that folder.
+
+your_project/
 ├── app/
 │   └── page.tsx
 ├── components/
@@ -59,16 +62,15 @@ sample_project/
 └── ...
 
 ## Run the server
-.\myenv\Scripts\activate
+source myenv/Scripts/activate
 python server.py
 
 
 ## Connect in Claude Desktop
 
-Open Claude Desktop
-Go to Settings → Connectors / Tools / Extensions
-Look for "Local Dev Assistant"
-If not visible → restart Claude or check claude_desktop_config.json
+**Step-by-step:** see **[Guide-Setup.md](Guide-Setup.md)** in this repo.
+
+Open Claude Desktop → **Settings → Developer → Edit Config** (`claude_desktop_config.json`), add the server under `mcpServers`, then fully quit and restart Claude. Use **tools / hammer** or **+ → Connectors** to confirm **Local Dev Assistant** is connected.
 
 ## Example questions to ask Claude
 Show me all files in the project

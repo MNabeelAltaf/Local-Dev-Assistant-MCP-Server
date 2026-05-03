@@ -4,7 +4,7 @@ from core.config import IGNORED_DIRS, ROOT_DIR
 
 
 # ---------------- File Tools ----------------
-# List all files in the sample_project directory, excluding ignored directories
+# List files under PROJECT_ROOT (your_project), excluding ignored directories
 async def list_files(path: str | Path = None) -> list[str]:
     """List all files in the project directory."""
     base = safe_path(Path(path) if path else ROOT_DIR)
@@ -14,7 +14,7 @@ async def list_files(path: str | Path = None) -> list[str]:
             files.append(str(p.relative_to(base)))
     return files
 
-# Read content of files in the sample_project directory, excluding ignored directories
+# Read a file under PROJECT_ROOT (your_project), respecting ignored directories
 async def read_file(file_path: str | Path) -> str:
     """Read the contents of a file given its relative path."""
     p = safe_path(Path(file_path))

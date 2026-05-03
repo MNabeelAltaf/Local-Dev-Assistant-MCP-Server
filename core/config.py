@@ -9,8 +9,8 @@ raw_root = os.getenv("PROJECT_ROOT")
 if not raw_root:
     raise ValueError(
         "PROJECT_ROOT not found in .env file or environment variables.\n"
-        "Please create .env with: PROJECT_ROOT=<path to>/sample_project.\n"
-        "Dont rename or change sample_project, paste all files into sample_project"
+        "Please create .env with: PROJECT_ROOT=<path to>/your_project.\n"
+        "Use the your_project folder for the codebase you want the assistant to access."
     )
 
 ROOT_DIR = Path(raw_root).resolve()
