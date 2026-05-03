@@ -75,13 +75,11 @@ If the file already has other keys, **merge** into the existing `mcpServers` obj
 3. Save the file.
 
 
-
-
 ## 4. Restart Claude
 
 Fully **quit** Claude (Windows: tray icon → Quit; Mac: Quit from the menu), then open it again so it reloads the config.
 
-c
+
 ## 5. Check it works
 
 In a chat, open **tools** (hammer icon or similar). You should see **`list_files_tool`**, **`read_file_tool`**, **`search_tool`**.
