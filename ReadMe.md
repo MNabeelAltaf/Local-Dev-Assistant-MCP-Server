@@ -75,3 +75,5 @@ Open Claude Desktop → **Settings → Developer → Edit Config** (`claude_desk
 ## Example questions to ask Claude
 Show me all files in the project
 ...
+
+*Streamble HTTP expose at /mcp* 
